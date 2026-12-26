@@ -7,5 +7,5 @@ export const profile = {
   github: 'https://github.com/aayushpawar07',
   linkedin: 'https://www.linkedin.com/in/AayushParadkar/',
   leetcode: 'https://leetcode.com/u/aayushparadkar99/',
-  resume: 'https://drive.google.com/file/d/1UL6DoyKKamc5DM3nWvbe_-TUkwW52JcB/view?usp=drive_link',
+  resume: `${import.meta.env.BASE_URL}Aayush-Paradkar-Resume.pdf`,
 }
