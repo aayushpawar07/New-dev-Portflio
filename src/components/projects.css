@@ -1,0 +1,187 @@
+.project-kind, .demo-label {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.project-kind { color: var(--blue); margin-bottom: 12px }
+.project-copy h3 { font-size: clamp(23px, 2.2vw, 31px) }
+.project-links a svg { transition: transform .2s }
+.project-links a:first-child:hover svg { transform: translateX(4px) }
+.project-copy { padding: clamp(24px, 2.6vw, 38px) }
+.detail-links { display: flex; gap: 12px; flex-wrap: wrap }
+.detail-links + input { margin-top: 14px }
+.project-detail h4 { margin: 24px 0 10px }
+.project-detail h4 + p { margin-top: 0 }
+.highlights { display: grid; gap: 9px; margin-block: 22px; font-size: 14px }
+.highlights li { display: flex; align-items: center; gap: 10px }
+.highlights svg { color: var(--green) }
+.project-oneclick .project-kind { color: var(--green) }
+.roles .accent:hover, .summary .accent:hover { text-decoration: underline; text-underline-offset: 4px }
+.project-detail pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.project-detail .button { min-height: 46px; padding-inline: 16px }
+dialog[open] { animation: enter .2s ease-out }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px) scale(.985) }
+}
+.demo {
+  --base: #171947;
+  --glow: #6555ef;
+  color-scheme: dark;
+  color: #fff;
+  min-height: 340px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 55px 6% 32px;
+  background:
+    radial-gradient(ellipse at 15% 100%, var(--glow), transparent 69%),
+    radial-gradient(ellipse at 105% 5%, color-mix(in srgb, var(--glow) 65%, transparent), transparent 54%),
+    var(--base);
+}
+.demo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffffff35 1px, transparent 1px) center / 18px 18px;
+  mask-image: linear-gradient(135deg, transparent 10%, #000, transparent 85%);
+}
+.demo-label { position: absolute; top: 19px; left: 6%; display: flex; align-items: center; gap: 8px; font-size: 10px }
+.demo-label::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; box-shadow: 0 0 8px #ffffff90 }
+.demo > div {
+  width: min(100%, 380px);
+  border-radius: 15px;
+  box-shadow: 0 28px 50px -18px #06062485, 0 10px 28px #04061e28;
+  font-size: 14px;
+}
+.demo button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+.mini-header, .issue-list, .issue-list button, .resolve, .job-browser li, .job-options, .page-total {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mini-header { font: 750 17px/1.25 var(--heading); letter-spacing: -.04em }
+.mini-header span { margin-left: auto; font: 500 12px Inter, sans-serif; letter-spacing: 0 }
+.issue-board {
+  background: linear-gradient(128deg, #212444, #101021 80%);
+  padding: 22px;
+  border: 1px solid #ffffff38;
+}
+.issue-board .mini-header svg { color: #a7a4ff }
+.issue-board .mini-header span { color: #c0baff }
+.issue-list { margin-block: 16px 20px; gap: 7px }
+.issue-list button {
+  color: #c6c8e2;
+  flex: 1;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 550;
+  background: #ffffff09;
+  border: 1px solid #ffffff1c;
+  border-radius: 7px;
+  min-height: 36px;
+  gap: 6px;
+}
+.issue-list button[aria-pressed=true], .issue-list button:hover { background: #8476ff38; border-color: #948dff99; color: white }
+.issue-list svg { color: #ffc382 }
+.issue-list .done { color: #58eaba }
+.ticket { min-height: 108px }
+.ticket strong { font-size: 16px; display: block; line-height: 1.32; letter-spacing: -.025em }
+.ticket div { margin-top: 10px; color: #b3acff; font-size: 12px; font-weight: 600 }
+.ticket p { margin-block: 3px 14px; color: #c6c9dd; font-size: 13px; line-height: 1.5 }
+.resolve { background: #d7d3ff; color: #1e1846; border-radius: 7px; font-size: 13px; font-weight: 650; padding: 9px 14px }
+.resolve:hover { background: #fff }
+.jobs { --base: #094043; --glow: #30b6a7 }
+.job-browser { color: #132e31; background: #fcffff; padding: 20px }
+.job-browser .mini-header svg, .job-browser .mini-header span { color: #036e66 }
+.job-options { margin: 14px 0 6px }
+.job-options button { font-size: 12px; font-weight: 600; padding: 8px 14px; background: #eff4f4; border-radius: 18px }
+.job-options button[aria-pressed=true], .job-options button:hover { background: #056e66; color: #fff }
+.job-browser ul { min-height: 118px }
+.job-browser li { font-weight: 650; line-height: 1.4; min-height: 59px }
+.job-browser li + li { border-top: 1px solid #dfeae7 }
+.job-browser li > svg { color: #147269; width: 34px; height: 34px; padding: 7px; background: #e3f6ef; border-radius: 10px }
+.job-browser li:last-child:nth-child(2) > svg { background: #eeecff; color: #7054bf }
+.job-browser small { display: block; font-size: 12px; color: #576a70; font-weight: 450 }
+.job-browser li button { width: 38px; height: 38px; margin-left: auto; border-radius: 50%; color: #087970 }
+.job-browser li button:hover { background: #e2f4f3 }
+.medex { --base: #092953; --glow: #347ddb }
+.vacancies { color-scheme: light; color: #112e55; background: #fafcff; padding: 20px }
+.vacancies .mini-header svg, .vacancies .mini-header span { color: #235caa }
+.vacancies label { margin-block: 16px 12px; gap: 5px; color: #465d7f; font-size: 12px }
+.vacancies select {
+  background: white;
+  color: #112e55;
+  font: 500 15px Inter, sans-serif;
+  min-height: 42px;
+  padding-inline: 9px;
+  cursor: pointer;
+  border: 1px solid #b7cde8;
+  border-radius: 8px;
+}
+.vacancy { display: grid; padding: 12px; background: #e6f0ff; border-radius: 10px }
+.vacancy span { font-size: 13px; color: #43587a }
+.vacancy span:last-child { margin-top: 4px; color: #194d9c }
+.oneclick { --base: #481d37; --glow: #e8594e }
+.page-picker { padding: 22px; border: 1px solid #ffffff38; background: #221927 }
+.page-picker .mini-header svg, .page-picker .mini-header span { color: #ffad94 }
+.page-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-block: 24px 12px }
+.page-options button { color: #d6cdd9; font-size: 13px; font-weight: 600; border-radius: 5px }
+.page-sheet {
+  display: block;
+  position: relative;
+  margin-bottom: 6px;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  background:
+    linear-gradient(#bcb3c5 0 0) 20% 16% / 44% 8% no-repeat,
+    repeating-linear-gradient(#d9d4dd 0 3px, transparent 3px 8px) center 60% / 74% 52% no-repeat,
+    white;
+  opacity: .7;
+}
+.page-options button:hover .page-sheet { opacity: 1 }
+.page-options [aria-pressed=true] .page-sheet { opacity: 1; outline: 2px solid #ff865e }
+.page-sheet svg { position: absolute; top: -6px; right: -5px; width: 21px; height: 21px; padding: 3px; color: #281422; background: #ff936c; border-radius: 50%; stroke-width: 3 }
+.page-total { justify-content: space-between; border-top: 1px solid #ffffff24; padding-top: 8px; font-size: 13px }
+.page-total button { min-height: 40px; font-weight: 600; color: #ffad94 }
+.page-total button:hover { text-decoration: underline }
+
+@media (min-width: 841px) {
+  .featured :is(.project-dev, .project-oneclick) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-items: center;
+  }
+  .featured :is(.project-dev, .project-oneclick) .demo { align-self: stretch; padding-block: 60px 44px }
+  .featured :is(.project-dev, .project-oneclick) .project-copy { padding: clamp(30px, 3.6vw, 56px) }
+  .featured :is(.project-dev, .project-oneclick) h3 { font-size: clamp(30px, 3vw, 46px) }
+}
+@media (min-width: 681px) and (max-width: 840px) {
+  .featured :is(.project-dev, .project-oneclick) { grid-column: 1/-1 }
+}
+@media (min-width: 681px) {
+  .pair .demo { min-height: 410px }
+}
+@media (max-width: 430px), (min-width: 681px) and (max-width: 815px) {
+  .demo { padding-inline: 12px }
+  .project-copy { padding: 22px }
+  .issue-board, .job-browser, .page-picker, .vacancies { padding: 14px }
+  .mini-header { font-size: 15px; gap: 6px }
+  .mini-header span { font-size: 11px }
+  .issue-list { gap: 4px }
+  .issue-list button { font-size: 11px; gap: 4px; min-height: 42px }
+  .resolve, .job-options button { min-height: 42px }
+  .job-browser li { font-size: 13px }
+}
+@media (max-width: 380px) {
+  .mini-header { flex-wrap: wrap }
+  .mini-header span { font-size: 10px }
+  .detail-links .button { width: 100% }
+  .job-options button { padding-inline: 10px }
+}

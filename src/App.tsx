@@ -1,46 +1,27 @@
-import React, { useState } from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Stats } from './components/Stats';
-import { About } from './components/About';
-import { Education } from './components/Education';
-import { Skills } from './components/Skills';
-import { ArchitectureDiagram } from './components/ArchitectureDiagram';
-import { Experience } from './components/Experience';
-import { Projects } from './components/Projects';
-import { Achievements } from './components/Achievements';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { GlowBackground } from './components/GlowBackground';
-import { ScrollIndicator } from './components/ScrollIndicator';
-import { CustomCursor } from './components/CustomCursor';
+import { Navbar } from './components/Navbar'
+import { Hero } from './components/Hero'
+import { Projects } from './components/Projects'
+import { Experience } from './components/Experience'
+import { Skills } from './components/Skills'
+import { About } from './components/About'
+import { Contact } from './components/Contact'
+import { Footer } from './components/Footer'
+import './print.css'
 
-const App: React.FC = () => {
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-
+export default function App() {
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', zIndex: 0 }}>
-      <ScrollIndicator />
-      <CustomCursor />
-      <GlowBackground />
+    <>
+      <a className="skip" href="#projects">Skip to projects</a>
       <Navbar />
-
-      <main style={{ position: 'relative', zIndex: 10 }}>
+      <main>
         <Hero />
-        <Stats />
-        <About />
-        <Education />
-        <Skills selectedSkill={selectedSkill} onSelectSkill={setSelectedSkill} />
-        <ArchitectureDiagram />
+        <Projects />
         <Experience />
-        <Projects selectedSkill={selectedSkill} />
-        <Achievements />
+        <Skills />
+        <About />
         <Contact />
       </main>
-
       <Footer />
-    </div>
-  );
-};
-
-export default App;
+    </>
+  )
+}
